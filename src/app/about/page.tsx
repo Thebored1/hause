@@ -74,7 +74,7 @@ const VALUES = [
 const GALLERY_PREVIEWS = [
   { src: "/images/jaiswal/jaiswal-06.jpg", title: "Living & Media Lounge", tag: "Architectural Joinery" },
   { src: "/images/jaiswal/jaiswal-12.jpg", title: "Master Suite & Paneling", tag: "Warm Minimalism" },
-  { src: "/images/jaiswal/jaiswal-18.jpg", title: "Gourmet Modular Kitchen", tag: "Custom Cabinetry" },
+  { src: "/images/kitchens/walnut-kitchen-04.jpg", title: "Gourmet Modular Kitchen", tag: "Custom Cabinetry" },
   { src: "/images/jaiswal/jaiswal-24.jpg", title: "Accent Lighting & Textures", tag: "Material Craft" },
 ];
 

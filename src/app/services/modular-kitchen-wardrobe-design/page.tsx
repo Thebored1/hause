@@ -76,6 +76,15 @@ const MATERIALS = [
   },
 ];
 
+const KITCHEN_GALLERY = [
+  { src: "/images/kitchens/walnut-kitchen-02.jpg", title: "Walnut Island & Shaker Cabinetry" },
+  { src: "/images/kitchens/oak-kitchen-03.jpg", title: "Fluted Oak Island & Taupe Matte Finish" },
+  { src: "/images/kitchens/walnut-kitchen-04.jpg", title: "Parallel Run with Built-in Ovens" },
+  { src: "/images/kitchens/oak-kitchen-05.jpg", title: "Tall Units & Integrated Appliances" },
+  { src: "/images/kitchens/walnut-kitchen-06.jpg", title: "U-Shaped Layout with Island" },
+  { src: "/images/kitchens/oak-kitchen-04.jpg", title: "Marble Worktop & Brass Fixtures" },
+];
+
 export default function ModularKitchenServicePage() {
   return (
     <SmoothScroll>
@@ -92,7 +101,7 @@ export default function ModularKitchenServicePage() {
             { label: "Services", href: "/services" },
             { label: "Modular Kitchen & Wardrobe Design" },
           ]}
-          bgImage="/images/jaiswal/jaiswal-18.jpg"
+          bgImage="/images/kitchens/oak-kitchen-01.jpg"
           primaryCtaText="Design Your Kitchen"
           primaryCtaHref="/contact"
           secondaryCtaText="View Kitchen Portfolio"
@@ -133,6 +142,47 @@ export default function ModularKitchenServicePage() {
           </div>
         </section>
 
+        {/* SECTION 1B: Kitchen Gallery (Charcoal Background: #121316) */}
+        <section className="py-20 px-6 sm:px-12 md:px-16 bg-[#121316] border-t border-white/10">
+          <div className="max-w-[1280px] mx-auto space-y-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span className="text-xs font-semibold tracking-[0.22em] text-white/50 uppercase">
+                  3D Design Visualisations
+                </span>
+                <h3 className="mt-2 text-2xl sm:text-3xl font-medium text-white">
+                  Kitchen Design Gallery
+                </h3>
+              </div>
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase text-white hover:text-white/80 transition-colors"
+              >
+                <span>View All Projects</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {KITCHEN_GALLERY.map((g, idx) => (
+                <div key={idx} className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 group">
+                  <Image
+                    src={g.src}
+                    alt={g.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-5 left-5 right-5 text-white">
+                    <p className="text-sm font-medium">{g.title}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* SECTION 2: Materials & Hardware (Warm Sand Background: #f3efea) */}
         <section className="py-24 px-6 sm:px-12 md:px-16 bg-[#f3efea] text-[#18181b] border-t border-black/10">
           <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
@@ -161,9 +211,10 @@ export default function ModularKitchenServicePage() {
 
             <div className="lg:col-span-6 relative min-h-[380px] h-full rounded-3xl overflow-hidden border border-black/10 shadow-2xl group">
               <Image
-                src="/images/jaiswal/jaiswal-21.jpg"
-                alt="Modular Kitchen Detail & Quartz Worktop"
+                src="/images/kitchens/walnut-kitchen-05.jpg"
+                alt="Walnut kitchen island with marble worktop and brass hardware"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />

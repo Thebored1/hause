@@ -14,9 +14,9 @@ const SPACES: SpaceItem[] = [
   { id: "architectural-atrium", name: "Living Rooms", image: "/images/sp-living.jpg" },
   { id: "living-sanctuary", name: "Bedrooms", image: "/images/sp-bedroom.jpg" },
   { id: "executive-lounge", name: "Offices", image: "/images/sp-office.jpg" },
-  { id: "gourmet-atelier", name: "Modular Kitchens", image: "/images/sp-kitchen.jpg" },
+  { id: "gourmet-atelier", name: "Modular Kitchens", image: "/images/kitchens/walnut-kitchen-02.jpg" },
   { id: "dining-pavilion", name: "Dining", image: "/images/sp-dining.jpg" },
-  { id: "wellness-bath", name: "Bathrooms", image: "/images/sp-bathroom.jpg" },
+  { id: "wellness-bath", name: "Bathrooms", image: "/images/bathrooms/marble-bath-01.jpg" },
 ];
 
 interface HeroSpaceSwitcherProps {

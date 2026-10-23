@@ -57,7 +57,7 @@ const SERVICES_LIST = [
       "Soft-close premium European hardware fittings",
       "Walk-in dressing rooms & custom wardrobe internals",
     ],
-    image: "/images/jaiswal/jaiswal-21.jpg",
+    image: "/images/kitchens/oak-kitchen-03.jpg",
     icon: Sparkles,
     theme: "sand", // sand card
   },
