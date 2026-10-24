@@ -117,17 +117,17 @@ export default function AboutPage() {
                 We built Hause Interiors to provide a single, accountable partner for homeowners and businesses — combining spatial architecture, photorealistic 3D visualization, detailed Bill of Quantities (BOQ) costing, and end-to-end site execution under one roof.
               </p>
               
-              <div className="pt-6 grid grid-cols-3 gap-6 border-t border-black/10 text-xs">
+              <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-black/10 text-xs">
                 <div>
-                  <div className="text-3xl font-light text-[#18181b]">100+</div>
+                  <div className="text-2xl xl:text-3xl font-light text-[#18181b] whitespace-nowrap">100+</div>
                   <div className="text-[#8a8578] mt-1 uppercase tracking-wider font-medium">Spaces Delivered</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-light text-[#18181b]">5 Metros</div>
+                  <div className="text-2xl xl:text-3xl font-light text-[#18181b] whitespace-nowrap">5 Metros</div>
                   <div className="text-[#8a8578] mt-1 uppercase tracking-wider font-medium">Delhi NCR Hubs</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-light text-[#18181b]">Pan-India</div>
+                  <div className="text-2xl xl:text-3xl font-light text-[#18181b] whitespace-nowrap">Pan-India</div>
                   <div className="text-[#8a8578] mt-1 uppercase tracking-wider font-medium">Delivery Network</div>
                 </div>
               </div>

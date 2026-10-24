@@ -113,21 +113,21 @@ export default function HeroSpaceSwitcher({ onOpenContact }: HeroSpaceSwitcherPr
                 Residential and commercial interiors designed and delivered end to end — from the first sketch to the final handover, under one accountable team.
               </p>
             </div>
-            <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-6 md:gap-7">
+            <div className="md:col-span-7 grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7">
               <div>
-                <div className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-[-0.02em]">100+</div>
+                <div className="text-3xl sm:text-4xl xl:text-5xl font-light text-white tracking-[-0.02em]">100+</div>
                 <div className="text-xs text-neutral-400 mt-1.5 tracking-wider">Spaces Designed</div>
               </div>
               <div>
-                <div className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-[-0.02em]">5+</div>
+                <div className="text-3xl sm:text-4xl xl:text-5xl font-light text-white tracking-[-0.02em]">5+</div>
                 <div className="text-xs text-neutral-400 mt-1.5 tracking-wider">Cities Served Across India</div>
               </div>
               <div>
-                <div className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-[-0.02em]">8+</div>
+                <div className="text-3xl sm:text-4xl xl:text-5xl font-light text-white tracking-[-0.02em]">8+</div>
                 <div className="text-xs text-neutral-400 mt-1.5 tracking-wider">Years of Design &amp; Delivery</div>
               </div>
               <div>
-                <div className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-[-0.02em]">100%</div>
+                <div className="text-3xl sm:text-4xl xl:text-5xl font-light text-white tracking-[-0.02em]">100%</div>
                 <div className="text-xs text-neutral-400 mt-1.5 tracking-wider">Personally Supervised</div>
               </div>
             </div>
