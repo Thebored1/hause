@@ -374,9 +374,19 @@ export interface Page {
                   title: string;
                   category: string;
                   location: string;
-                  area: string;
+                  /**
+                   * Leave empty for a design concept
+                   */
+                  area?: string | null;
                   scope: string;
-                  timeline: string;
+                  /**
+                   * Leave empty for a design concept
+                   */
+                  timeline?: string | null;
+                  /**
+                   * Shows the location line with a cube icon, hides area and timeline, and labels highlights as design intent.
+                   */
+                  concept?: boolean | null;
                   image: string;
                   description: string;
                   highlights?:
@@ -1108,6 +1118,7 @@ export interface User {
   resetPasswordExpiration?: string | null;
   salt?: string | null;
   hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -1411,6 +1422,7 @@ export interface PagesSelect<T extends boolean = true> {
                     area?: T;
                     scope?: T;
                     timeline?: T;
+                    concept?: T;
                     image?: T;
                     description?: T;
                     highlights?:
@@ -2069,6 +2081,7 @@ export interface UsersSelect<T extends boolean = true> {
   resetPasswordExpiration?: T;
   salt?: T;
   hash?: T;
+  resetPasswordRequestedAt?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:

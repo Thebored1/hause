@@ -58,7 +58,7 @@ export const DEFAULT_SERVICES_LIST: ServiceEntry[] = [
       "Soft-close premium European hardware fittings",
       "Walk-in dressing rooms & custom wardrobe internals",
     ],
-    image: "/images/jaiswal/jaiswal-21.jpg",
+    image: "/images/kitchens/oak-kitchen-03.jpg",
     theme: "sand",
   },
   {

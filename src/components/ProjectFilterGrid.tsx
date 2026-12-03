@@ -2,19 +2,21 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Clock, MapPin, Layers, Sparkles } from "lucide-react";
+import { Box, Clock, MapPin, Layers, Sparkles } from "lucide-react";
 
 export interface ProjectItem {
   id: string;
   title: string;
   category: string;
   location: string;
-  area: string;
+  area?: string;
   scope: string;
-  timeline: string;
+  timeline?: string;
   image: string;
   description: string;
   highlights: string[];
+  // 3D visualisations rather than delivered sites: no area or timeline, and highlights are design intent
+  concept?: boolean;
 }
 
 export const defaultProjects: ProjectItem[] = [
@@ -171,6 +173,102 @@ export const defaultProjects: ProjectItem[] = [
       "Architectural spotlighting tracks",
     ],
   },
+  {
+    id: "concept-walnut-island-kitchen",
+    title: "Cream Shaker Kitchen & Walnut Island",
+    category: "Kitchen Concepts",
+    location: "3D Design Visualisation",
+    scope: "Island Kitchen Design",
+    image: "/images/kitchens/walnut-kitchen-01.jpg",
+    description:
+      "Open island kitchen pairing cream shaker cabinetry with a walnut-clad island, marble worktops and backsplash, glass-front display cabinets, and cane-back counter seating under ribbed glass pendants.",
+    highlights: [
+      "Walnut island with marble worktop & brass footing",
+      "Integrated tall fridge and stacked wall ovens",
+      "Lit glass-front display cabinets & ribbed glass pendants",
+    ],
+    concept: true,
+  },
+  {
+    id: "concept-l-shaped-walnut-kitchen",
+    title: "L-Shaped Kitchen with Window-Side Sink",
+    category: "Kitchen Concepts",
+    location: "3D Design Visualisation",
+    scope: "L-Shaped Kitchen Design",
+    image: "/images/kitchens/walnut-kitchen-03.jpg",
+    description:
+      "L-shaped run of cream shaker cabinetry with the sink set beneath a large window, a central hob under a plastered hood, open lit niches, and a walnut breakfast island.",
+    highlights: [
+      "Under-window sink with brass gooseneck tap",
+      "Plastered range hood flanked by lit open niches",
+      "Walnut breakfast island with cane-back seating",
+    ],
+    concept: true,
+  },
+  {
+    id: "concept-fluted-oak-kitchen",
+    title: "Taupe Matte Kitchen & Fluted Oak Island",
+    category: "Kitchen Concepts",
+    location: "3D Design Visualisation",
+    scope: "Island Kitchen Design",
+    image: "/images/kitchens/oak-kitchen-02.jpg",
+    description:
+      "Handleless-look taupe matte cabinetry with a long fluted oak island, marble worktop and backsplash, a pot-filler over the hob, and fluted glass display units under domed pendants.",
+    highlights: [
+      "Fluted oak island with woven leather stools",
+      "Pot-filler tap & marble splashback over the hob",
+      "Fluted glass tall display units with integrated lighting",
+    ],
+    concept: true,
+  },
+  {
+    id: "concept-marble-master-bath",
+    title: "Marble Master Bath & Freestanding Tub",
+    category: "Bathroom Concepts",
+    location: "3D Design Visualisation",
+    scope: "Master Bathroom Design",
+    image: "/images/bathrooms/marble-bath-02.jpg",
+    description:
+      "Warm-toned master bathroom with full-height beige marble walls, a floating walnut double vanity, backlit mirrors, a frameless glass shower with lit niches, and a freestanding tub with floor-mounted brass filler.",
+    highlights: [
+      "Floating walnut double vanity with toe-kick lighting",
+      "Frameless glass shower with rain head & lit niches",
+      "Freestanding tub with floor-mounted brass filler",
+    ],
+    concept: true,
+  },
+  {
+    id: "concept-walnut-vanity",
+    title: "Walnut Double Vanity & Backlit Mirrors",
+    category: "Bathroom Concepts",
+    location: "3D Design Visualisation",
+    scope: "Vanity & Lighting Design",
+    image: "/images/bathrooms/marble-bath-03.jpg",
+    description:
+      "Vanity wall detail with a walnut shaker cabinet, marble counter with undermount basins, wall-mounted brass taps, and rounded mirrors with halo backlighting between fluted glass sconces.",
+    highlights: [
+      "Halo-backlit rounded mirrors with fluted glass sconces",
+      "Wall-mounted brushed brass basin taps",
+      "Walnut shaker cabinetry with brass bar pulls",
+    ],
+    concept: true,
+  },
+  {
+    id: "concept-garden-view-bath",
+    title: "Garden-View Soaking Tub Alcove",
+    category: "Bathroom Concepts",
+    location: "3D Design Visualisation",
+    scope: "Bathroom & Tub Alcove Design",
+    image: "/images/bathrooms/marble-bath-05.jpg",
+    description:
+      "Freestanding soaking tub set beneath a black-framed garden window with a linen Roman blind, beside a frameless glass shower with lit marble niches and a timber stump side table.",
+    highlights: [
+      "Freestanding tub framed by a black-framed garden window",
+      "Lit marble shower niches behind frameless glass",
+      "Linen Roman blind, olive tree & timber accents",
+    ],
+    concept: true,
+  },
 ];
 
 export default function ProjectFilterGrid({
@@ -234,6 +332,11 @@ export default function ProjectFilterGrid({
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-xs text-white/50">
                   <MapPin size={12} className="text-white/40" />
+                  {project.concept ? (
+                    <Box size={12} className="text-white/40" />
+                  ) : (
+                    <MapPin size={12} className="text-white/40" />
+                  )}
                   <span>{project.location}</span>
                 </div>
 
@@ -250,7 +353,7 @@ export default function ProjectFilterGrid({
               <div className="bg-white/5 border border-white/8 rounded-xl p-3.5 space-y-2">
                 <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider uppercase text-white/40">
                   <Sparkles size={11} className="text-white/50" />
-                  <span>Key Execution Highlights</span>
+                  <span>{project.concept ? "Key Design Highlights" : "Key Execution Highlights"}</span>
                 </div>
                 <ul className="space-y-1 text-xs text-white/75 font-light">
                   {project.highlights.map((h, i) => (
@@ -264,26 +367,30 @@ export default function ProjectFilterGrid({
 
               {/* Template Metadata: Area, Scope & Timeline */}
               <div className="pt-4 border-t border-white/10 space-y-2 text-xs text-white/60">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <Layers size={13} className="text-white/40" />
-                    <span className="text-white/40">Area:</span>
+                {project.area && (
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <Layers size={13} className="text-white/40" />
+                      <span className="text-white/40">Area:</span>
+                    </div>
+                    <span className="font-medium text-white">{project.area}</span>
                   </div>
-                  <span className="font-medium text-white">{project.area}</span>
-                </div>
+                )}
 
                 <div className="flex items-center justify-between">
                   <span className="text-white/40">Scope:</span>
                   <span className="font-medium text-white/90 text-right line-clamp-1">{project.scope}</span>
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <Clock size={13} className="text-white/40" />
-                    <span className="text-white/40">Timeline:</span>
+                {project.timeline && (
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <Clock size={13} className="text-white/40" />
+                      <span className="text-white/40">Timeline:</span>
+                    </div>
+                    <span className="font-medium text-white">{project.timeline}</span>
                   </div>
-                  <span className="font-medium text-white">{project.timeline}</span>
-                </div>
+                )}
               </div>
             </div>
           </div>

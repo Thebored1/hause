@@ -147,6 +147,21 @@ on both `pages` and `posts`, and existing `meta_title` / `meta_description`
 values still readable afterwards. The plugin reuses those same paths, so the
 descriptions already written stay where they are.
 
+### The concept-projects / Payload 3.94 update (`20261203_191559_concept_projects_payload_3_94`)
+
+Three things, all additive or like-for-like:
+
+- a `concept` boolean on project-grid rows (live and version tables), default `false`, for
+  3D-visualisation cards that have no area or timeline;
+- `users.reset_password_requested_at`, added by Payload 3.94's password-reset hardening;
+- five foreign keys and six indexes dropped and recreated under shorter names - Payload 3.94
+  hashes identifiers that would exceed Postgres's 63-character limit. Same columns, same
+  behaviour.
+
+Paste `src/migrations/20261203_191559_concept_projects_payload_3_94.sql` after the two above, or
+let `payload migrate` apply all three to an empty database in order. Like the SEO update, it must
+be in place before a deploy running this code reaches the database.
+
 **If you already ran the earlier `20260811_125959_initial.sql`**, do not paste the new file —
 it will fail on tables that already exist. The only difference between the two is one column,
 added when the contact form started recording the visitor's budget. Run this instead:

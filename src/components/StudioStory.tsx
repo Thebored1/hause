@@ -66,10 +66,10 @@ export default function StudioStory({
             {body2}
           </p>
 
-          <div className="pt-6 grid grid-cols-3 gap-6 border-t border-black/10 text-xs">
+          <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-black/10 text-xs">
             {stats.map((s, i) => (
               <div key={i}>
-                <div className="text-3xl font-light text-[#18181b]">{s.value}</div>
+                <div className="text-2xl xl:text-3xl font-light text-[#18181b] whitespace-nowrap">{s.value}</div>
                 <div className="text-[#8a8578] mt-1 uppercase tracking-wider font-medium">{s.label}</div>
               </div>
             ))}

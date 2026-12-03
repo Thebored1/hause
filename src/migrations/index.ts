@@ -1,5 +1,6 @@
 import * as migration_20260811_142757_initial from './20260811_142757_initial';
 import * as migration_20260812_190051_seo from './20260812_190051_seo';
+import * as migration_20261203_191559_concept_projects_payload_3_94 from './20261203_191559_concept_projects_payload_3_94';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20260812_190051_seo.up,
     down: migration_20260812_190051_seo.down,
-    name: '20260812_190051_seo'
+    name: '20260812_190051_seo',
+  },
+  {
+    up: migration_20261203_191559_concept_projects_payload_3_94.up,
+    down: migration_20261203_191559_concept_projects_payload_3_94.down,
+    name: '20261203_191559_concept_projects_payload_3_94'
   },
 ];

@@ -97,15 +97,33 @@ export const ProjectsSectionBlock: Block = {
           type: "row",
           fields: [
             { name: "location", type: "text", required: true, admin: { width: "50%" } },
-            { name: "area", type: "text", required: true, admin: { width: "50%" } },
+            {
+              name: "area",
+              type: "text",
+              admin: { width: "50%", description: "Leave empty for a design concept" },
+            },
           ],
         },
         {
           type: "row",
           fields: [
             { name: "scope", type: "text", required: true, admin: { width: "50%" } },
-            { name: "timeline", type: "text", required: true, admin: { width: "50%" } },
+            {
+              name: "timeline",
+              type: "text",
+              admin: { width: "50%", description: "Leave empty for a design concept" },
+            },
           ],
+        },
+        {
+          name: "concept",
+          type: "checkbox",
+          label: "Design concept (3D visualisation, not a delivered site)",
+          defaultValue: false,
+          admin: {
+            description:
+              "Shows the location line with a cube icon, hides area and timeline, and labels highlights as design intent.",
+          },
         },
         { name: "image", type: "text", required: true },
         { name: "description", type: "textarea", required: true },

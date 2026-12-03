@@ -14,9 +14,9 @@ export const DEFAULT_SPACES: SpaceItem[] = [
   { key: "architectural-atrium", name: "Living Rooms", image: "/images/sp-living.jpg" },
   { key: "living-sanctuary", name: "Bedrooms", image: "/images/sp-bedroom.jpg" },
   { key: "executive-lounge", name: "Offices", image: "/images/sp-office.jpg" },
-  { key: "gourmet-atelier", name: "Modular Kitchens", image: "/images/sp-kitchen.jpg" },
+  { key: "gourmet-atelier", name: "Modular Kitchens", image: "/images/kitchens/walnut-kitchen-02.jpg" },
   { key: "dining-pavilion", name: "Dining", image: "/images/sp-dining.jpg" },
-  { key: "wellness-bath", name: "Bathrooms", image: "/images/sp-bathroom.jpg" },
+  { key: "wellness-bath", name: "Bathrooms", image: "/images/bathrooms/marble-bath-01.jpg" },
 ];
 
 export interface HeroStat {
@@ -174,10 +174,10 @@ export default function HeroSpaceSwitcher({
                 {statsIntro}
               </p>
             </div>
-            <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-6 md:gap-7">
+            <div className="md:col-span-7 grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7">
               {stats.map((stat) => (
                 <div key={stat.label}>
-                  <div className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-[-0.02em]">{stat.value}</div>
+                  <div className="text-3xl sm:text-4xl xl:text-5xl font-light text-white tracking-[-0.02em]">{stat.value}</div>
                   <div className="text-xs text-neutral-400 mt-1.5 tracking-wider">{stat.label}</div>
                 </div>
               ))}
