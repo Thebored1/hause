@@ -10,6 +10,9 @@
 // Each slot is changed only while it still holds the image it replaces, so a
 // re-run is a no-op and later editor changes are left alone. Every touched
 // page is saved as a new published version (rollback from the admin).
+//
+// Superseded in part by remove-similar-photos-2026-12.ts, which dropped 27
+// near-duplicates (some named below no longer exist). Do not re-run this one.
 
 import { getPayload } from "payload";
 import config from "../src/payload.config";

@@ -179,7 +179,7 @@ export const defaultProjects: ProjectItem[] = [
     category: "Kitchen Concepts",
     location: "3D Design Visualisation",
     scope: "Island Kitchen Design",
-    image: "/images/kitchens/walnut-kitchen-01.jpg",
+    image: "/images/kitchens/walnut-kitchen-02.jpg",
     description:
       "Open island kitchen pairing cream shaker cabinetry with a walnut-clad island, marble worktops and backsplash, glass-front display cabinets, and cane-back counter seating under ribbed glass pendants.",
     highlights: [
@@ -211,7 +211,7 @@ export const defaultProjects: ProjectItem[] = [
     category: "Kitchen Concepts",
     location: "3D Design Visualisation",
     scope: "Island Kitchen Design",
-    image: "/images/kitchens/oak-kitchen-02.jpg",
+    image: "/images/kitchens/oak-kitchen-01.jpg",
     description:
       "Handleless-look taupe matte cabinetry with a long fluted oak island, marble worktop and backsplash, a pot-filler over the hob, and fluted glass display units under domed pendants.",
     highlights: [
