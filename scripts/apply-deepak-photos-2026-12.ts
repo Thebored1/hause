@@ -274,6 +274,9 @@ for (const [slug, swaps] of Object.entries(SWAPS)) {
     if (!parent) { console.log(`! ${slug} ${path}: path missing`); problems++; continue; }
     const cur = parent[key] ?? "";
     if (cur === to) continue;
+    // An empty CTA background means "component default"; only ever fill it on a CTA block,
+    // since inserting a block shifts later indices on a re-run.
+    if (from === "" && parent.blockType !== "cta") continue;
     if (cur !== from) { console.log(`! ${slug} ${path}: holds ${cur || "(empty)"}, expected ${from || "(empty)"} — left alone`); problems++; continue; }
     parent[key] = to;
     if (extra) Object.assign(parent, extra);
