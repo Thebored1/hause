@@ -89,6 +89,7 @@ export const HEADER_DEFAULTS: HeaderContent = {
   ],
   navLinks: [
     { label: "PORTFOLIO", href: "/projects" },
+    { label: "GALLERY", href: "/gallery" },
     { label: "PROCESS", href: "/process" },
     { label: "WHY US", href: "/why-hause-interiors" },
     { label: "LOCATIONS", href: "/locations" },
@@ -117,6 +118,7 @@ export const FOOTER_DEFAULTS: FooterContent = {
       heading: "Explore",
       links: [
         { label: "Portfolio / Projects", href: "/projects" },
+        { label: "Photo Gallery", href: "/gallery" },
         { label: "Our 5-Step Process", href: "/process" },
         { label: "Why Hause Interiors", href: "/why-hause-interiors" },
         { label: "Locations We Serve", href: "/locations" },
