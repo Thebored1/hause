@@ -46,7 +46,7 @@ for (const doc of docs as unknown as Row[]) {
     }
     if (b.blockType === "promoBanner") {
       if (typeof b.ctaHref === "string" && b.ctaHref.includes("maps.google.com")) set(b, "ctaHref", MAPS, `${doc.slug} studio map link`);
-      if (typeof b.body === "string" && OLD_ADDRESS.test(b.body)) set(b, "body", b.body.replace(OLD_ADDRESS, ADDRESS_LINE), `${doc.slug} studio banner text`);
+      if (typeof b.body === "string" && OLD_ADDRESS.test(b.body)) set(b, "body", b.body.replace(OLD_ADDRESS, `${ADDRESS_LINE}.`), `${doc.slug} studio banner text`);
     }
   }
   if (changes.length > before && !DRY)
