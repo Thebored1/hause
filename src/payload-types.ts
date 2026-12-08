@@ -406,6 +406,10 @@ export interface Page {
             title?: string | null;
             body?: string | null;
             phone?: string | null;
+            /**
+             * Shown as a WhatsApp chat link
+             */
+            whatsapp?: string | null;
             email?: string | null;
             /**
              * One line per line break.
@@ -1442,6 +1446,7 @@ export interface PagesSelect<T extends boolean = true> {
               title?: T;
               body?: T;
               phone?: T;
+              whatsapp?: T;
               email?: T;
               address?: T;
               hours?: T;
@@ -2261,6 +2266,10 @@ export interface SiteSetting {
     contact?: {
       address?: string | null;
       phone?: string | null;
+      /**
+       * Shown as a WhatsApp chat link
+       */
+      whatsapp?: string | null;
       email?: string | null;
     };
     bottom?: {
@@ -2374,6 +2383,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
           | {
               address?: T;
               phone?: T;
+              whatsapp?: T;
               email?: T;
             };
         bottom?:

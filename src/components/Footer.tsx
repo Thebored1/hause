@@ -3,11 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
+import { MessageCircle, Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { FOOTER_DEFAULTS, type FooterContent, type FooterLink } from "@/lib/chrome";
 
 /** Strips everything a `tel:` href cannot carry. */
 const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+/** WhatsApp chat link: digits only, no leading +. */
+const waHref = (phone: string) => `https://wa.me/${phone.replace(/\D/g, "")}`;
 
 function FooterLinkItem({ link }: { link: FooterLink }) {
   const className = link.emphasis
@@ -89,6 +91,14 @@ export default function Footer({ footer = FOOTER_DEFAULTS }: { footer?: FooterCo
                       {contact.phone}
                     </a>
                   </div>
+                  {contact.whatsapp ? (
+                    <div className="flex items-center gap-3">
+                      <MessageCircle size={15} className="text-white/40 shrink-0" />
+                      <a href={waHref(contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                        {contact.whatsapp} <span className="text-white/40">(WhatsApp)</span>
+                      </a>
+                    </div>
+                  ) : null}
                   <div className="flex items-center gap-3">
                     <Mail size={15} className="text-white/40 shrink-0" />
                     <a href={`mailto:${contact.email}`} className="hover:text-white transition-colors">

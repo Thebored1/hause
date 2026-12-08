@@ -47,7 +47,7 @@ export interface FooterColumn {
 export interface FooterContent {
   logo: string;
   columns: FooterColumn[];
-  contact: { address: string; phone: string; email: string };
+  contact: { address: string; phone: string; whatsapp: string; email: string };
   bottom: { companyName: string; notes: string[] };
 }
 
@@ -136,8 +136,9 @@ export const FOOTER_DEFAULTS: FooterContent = {
     },
   ],
   contact: {
-    address: "2nd A 255 Nehru Nagar, Ghaziabad, 201001, U.P.",
-    phone: "+91 98992 04333",
+    address: "Plot no 6/2, Wave City, Ghaziabad, Uttar Pradesh 201015",
+    phone: "+91 84680 73310",
+    whatsapp: "+91 93159 03351",
     email: "info@hause.co.in",
   },
   bottom: {
@@ -185,6 +186,7 @@ export function toChrome(doc: Doc | null | undefined): {
       contact: {
         address: val(contact.address, FOOTER_DEFAULTS.contact.address),
         phone: val(contact.phone, FOOTER_DEFAULTS.contact.phone),
+        whatsapp: val(contact.whatsapp, FOOTER_DEFAULTS.contact.whatsapp),
         email: val(contact.email, FOOTER_DEFAULTS.contact.email),
       },
       bottom: {

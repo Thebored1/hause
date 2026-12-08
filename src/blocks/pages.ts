@@ -150,9 +150,10 @@ export const ContactDetailsBlock: Block = {
       type: "row",
       fields: [
         { name: "phone", type: "text", admin: { width: "50%" } },
-        { name: "email", type: "text", admin: { width: "50%" } },
+        { name: "whatsapp", type: "text", admin: { width: "50%", description: "Shown as a WhatsApp chat link" } },
       ],
     },
+    { name: "email", type: "text" },
     {
       name: "address",
       type: "textarea",

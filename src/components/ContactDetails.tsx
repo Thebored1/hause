@@ -1,5 +1,5 @@
 import React from "react";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 
 import ContactForm, { type SelectOption } from "@/components/ContactForm";
 
@@ -35,6 +35,7 @@ export interface ContactDetailsProps {
   title?: string;
   body?: string;
   phone?: string;
+  whatsapp?: string;
   email?: string;
   /** Newline-separated; rendered as separate lines. */
   address?: string;
@@ -47,14 +48,17 @@ export interface ContactDetailsProps {
 
 /** Strips everything a `tel:` href can't carry. */
 const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+/** WhatsApp chat link: digits only, no leading +. */
+const waHref = (phone: string) => `https://wa.me/${phone.replace(/\D/g, "")}`;
 
 export const CONTACT_DETAILS_DEFAULTS = {
   eyebrow: "Studio & Direct Details",
   title: "Reach our design directors directly.",
-  body: "We look forward to discussing your upcoming residential or commercial project. Reach out by phone, email, or visit our studio in Ghaziabad.",
-  phone: "+91 80065 59900",
-  email: "interiors@hause.agency",
-  address: "2nd A 255 Nehru Nagar,\nGhaziabad, 201001, Uttar Pradesh",
+  body: "We look forward to discussing your upcoming residential or commercial project. Reach out by phone, WhatsApp or email, or visit our studio in Wave City, Ghaziabad.",
+  phone: "+91 84680 73310",
+  whatsapp: "+91 93159 03351",
+  email: "info@hause.co.in",
+  address: "Plot no 6/2, Wave City,\nGhaziabad, Uttar Pradesh 201015",
   hours: "Monday – Saturday: 10:00 AM – 7:00 PM IST",
   nextStepsLabel: "What Happens Next?",
 };
@@ -64,6 +68,7 @@ export default function ContactDetails({
   title = CONTACT_DETAILS_DEFAULTS.title,
   body = CONTACT_DETAILS_DEFAULTS.body,
   phone = CONTACT_DETAILS_DEFAULTS.phone,
+  whatsapp = CONTACT_DETAILS_DEFAULTS.whatsapp,
   email = CONTACT_DETAILS_DEFAULTS.email,
   address = CONTACT_DETAILS_DEFAULTS.address,
   hours = CONTACT_DETAILS_DEFAULTS.hours,
@@ -97,7 +102,7 @@ export default function ContactDetails({
                   <Phone size={18} />
                 </div>
                 <div>
-                  <span className="text-xs text-[#8a8578] uppercase tracking-wider block font-semibold">Phone / WhatsApp</span>
+                  <span className="text-xs text-[#8a8578] uppercase tracking-wider block font-semibold">Phone</span>
                   <a
                     href={telHref(phone)}
                     className="text-base font-medium text-[#18181b] hover:text-black transition-colors"
@@ -106,6 +111,25 @@ export default function ContactDetails({
                   </a>
                 </div>
               </div>
+
+              {whatsapp ? (
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center text-[#18181b] shrink-0 shadow-sm">
+                    <MessageCircle size={18} />
+                  </div>
+                  <div>
+                    <span className="text-xs text-[#8a8578] uppercase tracking-wider block font-semibold">WhatsApp</span>
+                    <a
+                      href={waHref(whatsapp)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-base font-medium text-[#18181b] hover:text-black transition-colors"
+                    >
+                      {whatsapp}
+                    </a>
+                  </div>
+                </div>
+              ) : null}
 
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center text-[#18181b] shrink-0 shadow-sm">

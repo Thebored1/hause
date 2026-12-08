@@ -90,7 +90,7 @@ export default function ContactForm({
       const detail = err instanceof Error ? err.message : "";
       setError(
         detail ||
-          "Sorry \u2014 that didn't send. Please email interiors@hause.agency instead.",
+          "Sorry \u2014 that didn't send. Please email info@hause.co.in instead.",
       );
     } finally {
       setLoading(false);

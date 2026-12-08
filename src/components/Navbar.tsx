@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight, Phone, Mail, ChevronDown, Sparkles, Home, Building2, UtensilsCrossed, Layers, Hammer, type LucideIcon } from "lucide-react";
+import { Menu, X, ArrowUpRight, Phone, Mail, MessageCircle, ChevronDown, Sparkles, Home, Building2, UtensilsCrossed, Layers, Hammer, type LucideIcon } from "lucide-react";
 
 import { HEADER_DEFAULTS, type HeaderContent } from "@/lib/chrome";
 
@@ -359,8 +359,14 @@ export default function Navbar({ onOpenContact, activePath, header = HEADER_DEFA
             <div className="space-y-1.5 text-xs text-white/50">
               <div className="flex items-center gap-2">
                 <Phone size={13} className="text-white/40" />
-                <a href="tel:+919899204333" className="hover:text-white transition-colors">
-                  +91 98992 04333
+                <a href="tel:+918468073310" className="hover:text-white transition-colors">
+                  +91 84680 73310
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <MessageCircle size={13} className="text-white/40" />
+                <a href="https://wa.me/919315903351" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                  +91 93159 03351 (WhatsApp)
                 </a>
               </div>
               <div className="flex items-center gap-2">

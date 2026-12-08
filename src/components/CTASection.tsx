@@ -26,9 +26,9 @@ export const CTA_SECTION_DEFAULTS = {
   title: "Ready to see your space differently?",
   body: "Tell us about your home or workspace, and we'll get back to you within 24 hours with next steps and a free consultation slot.",
   studioLabel: "Studio",
-  studioAddress: "2nd A 255 Nehru Nagar\nGhaziabad, 201001, U.P.",
+  studioAddress: "Plot no 6/2, Wave City\nGhaziabad, Uttar Pradesh 201015",
   contactLabel: "Get in touch",
-  contactDetails: "+91 80065 59900\ninteriors@hause.agency",
+  contactDetails: "+91 84680 73310 (Phone)\n+91 93159 03351 (WhatsApp)\ninfo@hause.co.in",
   ctaLabel: "Get a Free Consultation",
   ctaHref: "/contact",
 };

@@ -25,7 +25,7 @@ export const PROMO_BANNER_DEFAULTS = {
   title: "Visit Our Studio & Experience Materials Hands-On",
   body: "Feel high-gloss acrylics, touch textured fluted panels, inspect soft-close German tandem boxes, and compare quartz stone samples before making design decisions.",
   ctaLabel: "Open in Maps",
-  ctaHref: "https://maps.google.com/?q=2nd+A+255+Nehru+Nagar+Ghaziabad",
+  ctaHref: "https://maps.google.com/?q=Plot+6%2F2+Wave+City+Ghaziabad+201015",
   spacing: "normal" as const,
   cardShadow: "sm" as const,
   showArrow: true,

@@ -244,6 +244,7 @@ export default function PageBlocks({
                 title={val<string>(block.title)}
                 body={val<string>(block.body)}
                 phone={val<string>(block.phone)}
+                whatsapp={val<string>(block.whatsapp)}
                 email={val<string>(block.email)}
                 address={val<string>(block.address)}
                 hours={val<string>(block.hours)}

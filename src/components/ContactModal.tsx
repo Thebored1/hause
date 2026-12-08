@@ -32,7 +32,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
       if (!res.ok) throw new Error("request failed");
       setSubmitted(true);
     } catch {
-      setError("Sorry — that didn't send. Please email interiors@hause.agency instead.");
+      setError("Sorry — that didn't send. Please email info@hause.co.in instead.");
     } finally {
       setSending(false);
     }

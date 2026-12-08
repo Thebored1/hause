@@ -248,6 +248,7 @@ export const SiteSettings: GlobalConfig = {
                   fields: [
                     { name: "address", type: "text" },
                     { name: "phone", type: "text" },
+                    { name: "whatsapp", type: "text", admin: { description: "Shown as a WhatsApp chat link" } },
                     { name: "email", type: "text" },
                   ],
                 },
